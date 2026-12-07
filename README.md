@@ -1,7 +1,8 @@
 # config
 
-Spring Cloud 配置中心使用的配置仓库，当前包含通用配置 `server.yml` 和开发环境配置 `server-dev.yml`。
+Spring Cloud Config 的 Git 配置仓库。
 
-## 使用方式
+- server.yml：公共配置。
+- server-dev.yml：开发环境覆盖配置。
 
-将本仓库作为 Spring Cloud Config Server 的 Git 配置源，并按环境选择对应配置文件。配置文件中的数据库、Redis 等连接信息应根据实际环境替换，敏感信息建议使用环境变量或密钥管理服务。
+它不是独立业务服务，应作为 Config Server 的 Git backend 使用。请检查数据库、Redis、消息队列、注册中心地址，敏感值改用环境变量或密钥管理系统。
